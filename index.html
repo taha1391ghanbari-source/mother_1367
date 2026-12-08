@@ -4,66 +4,63 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تولدت مبارک مادر عزیزم | ۲۶ آذر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-primary: #140a12;
-      --bg-secondary: #2d1226;
-      --bg-tertiary: #090408;
+      --bg-primary: #130812;
+      --bg-secondary: #2b1024;
+      --bg-tertiary: #080307;
       --gold: #f5c97b;
       --gold-deep: #d49b42;
       --rose: #e87a90;
       --cream: #fff9f2;
-      --text-muted: rgba(255, 249, 242, 0.85);
+      --text-muted: rgba(255, 249, 242, 0.84);
       --paper: #fdf6ec;
       --text-dark: #2c1a24;
-      --card-glass: rgba(34, 18, 30, 0.8);
-      --border-gold: rgba(245, 201, 123, 0.4);
+      --card-glass: rgba(32, 16, 29, 0.86);
+      --border-gold: rgba(245, 201, 123, 0.36);
     }
 
-    body.theme-day {
-      --bg-primary: #fff5f7;
-      --bg-secondary: #ffe8ee;
-      --bg-tertiary: #fdf0e6;
-      --gold: #b8741e;
-      --gold-deep: #965a10;
-      --rose: #d94a64;
-      --cream: #2d1620;
-      --text-muted: rgba(45, 22, 32, 0.82);
+    html.theme-day {
+      --bg-primary: #fff6f8;
+      --bg-secondary: #fde8ee;
+      --bg-tertiary: #fcf1e8;
+      --gold: #a86414;
+      --gold-deep: #854d0c;
+      --rose: #c93b56;
+      --cream: #2b141e;
+      --text-muted: rgba(43, 20, 30, 0.82);
       --paper: #ffffff;
       --text-dark: #2c1a24;
-      --card-glass: rgba(255, 255, 255, 0.88);
-      --border-gold: rgba(184, 116, 30, 0.35);
+      --card-glass: rgba(255, 255, 255, 0.92);
+      --border-gold: rgba(168, 100, 20, 0.28);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Vazirmatn', sans-serif;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
       background: radial-gradient(circle at top, var(--bg-secondary) 0%, var(--bg-primary) 65%, var(--bg-tertiary) 100%);
       color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      transition: background 0.6s ease, color 0.6s ease;
+      transition: background 0.55s ease, color 0.55s ease;
     }
 
-    .particles, .petals-layer, #confetti-canvas {
+    .font-display { font-family: 'Lalezar', 'Vazirmatn', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    #ambient-particles, #petals-layer, #fireworks-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
     }
-
-    #confetti-canvas {
-      z-index: 95;
-    }
+    #ambient-particles, #petals-layer { z-index: 1; }
+    #fireworks-canvas { z-index: 95; }
 
     .particle {
       position: absolute;
@@ -72,7 +69,6 @@
       background: radial-gradient(circle, rgba(245, 201, 123, 0.85), rgba(232, 122, 144, 0.2));
       animation: floatUp linear infinite;
     }
-
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.8); opacity: 0; }
       15% { opacity: 0.85; }
@@ -90,7 +86,6 @@
       opacity: 0.65;
       animation: petalFall linear infinite;
     }
-
     @keyframes petalFall {
       0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
       12% { opacity: 0.72; }
@@ -101,16 +96,16 @@
     .touch-sparkle {
       position: fixed;
       pointer-events: none;
-      z-index: 90;
-      font-size: 14px;
+      z-index: 98;
+      font-size: 15px;
       animation: sparkleFade 0.9s ease-out forwards;
     }
-
     @keyframes sparkleFade {
       0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
-      100% { transform: translate(-50%, -140%) scale(1.35); opacity: 0; }
+      100% { transform: translate(-50%, -145%) scale(1.35); opacity: 0; }
     }
 
+    /* Top Controls */
     .top-controls {
       position: fixed;
       top: 14px;
@@ -119,8 +114,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       z-index: 60;
       pointer-events: none;
+      flex-wrap: wrap;
+    }
+
+    .control-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      flex-wrap: wrap;
     }
 
     .control-btn {
@@ -129,7 +134,7 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-gold);
       color: var(--gold);
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-family: 'Vazirmatn', sans-serif;
       font-size: 0.84rem;
@@ -137,20 +142,42 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.25s ease;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      gap: 7px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      white-space: nowrap;
+    }
+    .control-btn:hover { transform: translateY(-2px); }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .eq-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--gold);
+      height: 4px;
+      transition: height 0.16s ease;
     }
 
-    .control-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    .track-select {
+      background: var(--card-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      color: var(--cream);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
+    /* Intro Constellation Screen */
     #intro-screen {
       position: relative;
       z-index: 5;
@@ -159,91 +186,65 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 72px 20px 36px;
+      padding: 74px 20px 40px;
       text-align: center;
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
+    #intro-screen.fade-out { opacity: 0; transform: scale(0.95); pointer-events: none; }
 
-    #intro-screen.fade-out {
-      opacity: 0;
-      transform: scale(0.95);
-      pointer-events: none;
-    }
-
-    .date-badge {
-      display: inline-block;
-      padding: 6px 18px;
-      border-radius: 999px;
-      background: rgba(245, 201, 123, 0.14);
-      border: 1px solid var(--border-gold);
+    .date-line {
+      font-size: 0.94rem;
       color: var(--gold);
-      font-size: 0.92rem;
       font-weight: 600;
-      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
     }
 
-    .hero-heart-wrapper {
+    .constellation-box {
       position: relative;
-      width: min(250px, 68vw);
-      height: min(230px, 62vw);
+      width: min(330px, 84vw);
+      height: min(290px, 74vw);
+      margin: 4px auto 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px auto 22px;
-      animation: heartBeat 2.6s ease-in-out infinite;
-      filter: drop-shadow(0 16px 38px rgba(224, 56, 94, 0.48));
     }
-
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      14% { transform: scale(1.06); }
-      28% { transform: scale(0.99); }
-      42% { transform: scale(1.04); }
-      70% { transform: scale(1); }
-    }
-
-    .hero-heart-svg {
+    #heart-constellation-canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      overflow: visible;
+      cursor: crosshair;
     }
-
-    .hero-heart-name {
-      position: absolute;
-      top: 44%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+    .constellation-label {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
       font-family: 'Lalezar', 'Vazirmatn', sans-serif;
-      font-size: clamp(2.1rem, 7vw, 3.1rem);
+      font-size: clamp(2.4rem, 7.5vw, 3.4rem);
       color: #fff9f2;
-      text-shadow: 0 3px 14px rgba(85, 8, 28, 0.65);
+      text-shadow: 0 4px 24px rgba(232, 74, 108, 0.85), 0 0 40px rgba(245, 201, 123, 0.45);
       user-select: none;
-      white-space: nowrap;
+      margin-top: -10px;
     }
 
     .hero-title {
       font-family: 'Lalezar', 'Vazirmatn', sans-serif;
-      font-size: clamp(2rem, 6vw, 3.15rem);
+      font-size: clamp(2.1rem, 6vw, 3.3rem);
       color: var(--cream);
       margin-bottom: 10px;
       line-height: 1.3;
     }
-
-    .hero-title span {
-      color: var(--gold);
-    }
-
+    .hero-title span { color: var(--gold); }
     .hero-subtitle {
       font-size: 1.03rem;
       color: var(--text-muted);
-      max-width: 470px;
+      max-width: 490px;
       line-height: 1.85;
       margin-bottom: 28px;
     }
 
     .open-gift-btn {
-      position: relative;
-      z-index: 10;
       background: linear-gradient(135deg, #f6d388 0%, #d99b3c 100%);
       color: #24111c;
       border: none;
@@ -260,22 +261,19 @@
       transition: transform 0.25s ease;
       animation: pulseGlow 2.4s infinite;
     }
-
     @keyframes pulseGlow {
       0% { box-shadow: 0 0 0 0 rgba(245, 201, 123, 0.65); }
       70% { box-shadow: 0 0 0 18px rgba(245, 201, 123, 0); }
       100% { box-shadow: 0 0 0 0 rgba(245, 201, 123, 0); }
     }
+    .open-gift-btn:hover { transform: translateY(-3px) scale(1.03); }
 
-    .open-gift-btn:hover {
-      transform: translateY(-3px) scale(1.03);
-    }
-
+    /* Envelope Overlay */
     #envelope-overlay {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(12, 6, 11, 0.92);
+      background: rgba(12, 6, 11, 0.94);
       backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
@@ -286,17 +284,8 @@
       pointer-events: none;
       transition: opacity 0.45s ease;
     }
-
-    #envelope-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .envelope-stage {
-      perspective: 1000px;
-      margin-bottom: 24px;
-    }
-
+    #envelope-overlay.active { opacity: 1; pointer-events: auto; }
+    .envelope-stage { perspective: 1000px; margin-bottom: 24px; }
     .envelope {
       position: relative;
       width: min(340px, 86vw);
@@ -308,7 +297,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .envelope-letter-preview {
       position: absolute;
       width: 88%;
@@ -328,11 +316,7 @@
       justify-content: center;
       gap: 6px;
     }
-
-    .envelope.open .envelope-letter-preview {
-      transform: translateY(-105px);
-    }
-
+    .envelope.open .envelope-letter-preview { transform: translateY(-108px); }
     .envelope-pocket {
       position: absolute;
       inset: 0;
@@ -341,7 +325,6 @@
       border-radius: 14px;
       z-index: 3;
     }
-
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -356,12 +339,7 @@
       border-top-left-radius: 14px;
       border-top-right-radius: 14px;
     }
-
-    .envelope.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
+    .envelope.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
     .wax-seal-btn {
       position: relative;
       z-index: 5;
@@ -378,47 +356,49 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
+    .envelope.open .wax-seal-btn { opacity: 0; transform: scale(0.5); }
+    .envelope-hint { color: #f5c97b; font-size: 1rem; font-weight: 600; }
 
-    .envelope.open .wax-seal-btn {
-      opacity: 0;
-      transform: scale(0.5);
-    }
-
-    .envelope-hint {
-      color: #f5c97b;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
+    /* Main Gift Content */
     #gift-screen {
       position: relative;
       z-index: 5;
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 86px 18px 70px;
+      padding: 88px 18px 80px;
       opacity: 0;
       transform: translateY(25px);
       transition: opacity 0.9s ease, transform 0.9s ease;
     }
+    #gift-screen.visible { opacity: 1; transform: translateY(0); }
 
-    #gift-screen.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .section-block { margin-bottom: 52px; }
+    .section-title {
+      text-align: center;
+      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.15rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section-hint {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
     }
 
+    /* Letter */
     .letter-wrapper {
       background: var(--paper);
       color: var(--text-dark);
       border-radius: 24px;
       padding: clamp(26px, 5vw, 48px);
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
       position: relative;
-      border: 2px solid rgba(212, 155, 66, 0.55);
-      margin-bottom: 42px;
+      border: 1px solid rgba(212, 155, 66, 0.5);
       background-image: radial-gradient(rgba(212, 155, 66, 0.14) 1px, transparent 0);
       background-size: 22px 22px;
     }
-
     .letter-wax-seal {
       width: 62px;
       height: 62px;
@@ -433,35 +413,27 @@
       box-shadow: 0 8px 20px rgba(140, 29, 51, 0.45);
       border: 3px solid #f7d99e;
     }
-
     .letter-header {
       text-align: center;
       margin-bottom: 24px;
       border-bottom: 1px dashed rgba(140, 29, 51, 0.25);
       padding-bottom: 16px;
     }
-
     .letter-header h2 {
       font-family: 'Lalezar', 'Vazirmatn', sans-serif;
       font-size: clamp(1.6rem, 4.5vw, 2.25rem);
       color: #8c1d33;
       margin-bottom: 6px;
     }
-
-    .letter-header p {
-      font-size: 0.92rem;
-      color: #7c5866;
-    }
-
+    .letter-header p { font-size: 0.92rem; color: #7c5866; }
     .typewriter-area {
       font-size: clamp(1rem, 2.8vw, 1.13rem);
       line-height: 2.15;
       color: #2e1923;
       text-align: justify;
       white-space: pre-line;
-      min-height: 260px;
+      min-height: 240px;
     }
-
     .typing-cursor {
       display: inline-block;
       width: 2.5px;
@@ -471,27 +443,20 @@
       margin-right: 3px;
       animation: blinkCursor 0.75s infinite;
     }
-
-    @keyframes blinkCursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
+    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .skip-type-btn {
-      display: inline-block;
       margin-top: 10px;
       background: rgba(140, 29, 51, 0.08);
       color: #8c1d33;
       border: 1px solid rgba(140, 29, 51, 0.25);
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-family: 'Vazirmatn', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
-
     .letter-signature {
-      margin-top: 26px;
+      margin-top: 24px;
       text-align: left;
       font-weight: 800;
       font-size: 1.15rem;
@@ -500,233 +465,406 @@
       transform: translateY(8px);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
+    .letter-signature.revealed { opacity: 1; transform: translateY(0); }
 
-    .letter-signature.revealed {
-      opacity: 1;
-      transform: translateY(0);
+    /* Dedicated Kindness Scanner Page */
+    #scanner-page {
+      position: relative;
+      z-index: 10;
+      max-width: 820px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 88px 18px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-
-    .qualities-section {
-      margin-bottom: 44px;
-    }
-
-    .qualities-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .quality-card {
+    .scanner-box {
+      position: relative;
+      overflow: hidden;
       background: var(--card-glass);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: clamp(24px, 5vw, 44px);
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+    .scanner-box.overflow {
+      border-color: rgba(255, 107, 139, 0.8);
+      box-shadow: 0 0 60px rgba(232, 122, 144, 0.35);
+    }
+    .scanner-sweep {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 75px;
+      background: linear-gradient(180deg, transparent, rgba(245, 201, 123, 0.55), transparent);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: scannerSweep 1.6s ease-in-out infinite;
+    }
+    @keyframes scannerSweep {
+      0% { transform: translateY(-40px); }
+      50% { transform: translateY(340px); }
+      100% { transform: translateY(-40px); }
+    }
+    .radar-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .radar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 201, 123, 0.4);
+    }
+    .radar-ring.pulsing {
+      animation: radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes radarPing {
+      0% { transform: scale(0.9); opacity: 0.85; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+    .radar-core {
+      position: relative;
+      z-index: 2;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: linear-gradient(145deg, #3b152f, #1e0b19);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff9f2;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      transition: transform 0.45s ease, background 0.45s ease, border-color 0.45s ease;
+    }
+    .radar-core.overflow {
+      transform: scale(1.1);
+      border-color: #ffd166;
+      background: linear-gradient(145deg, #e04863, #8c1d33);
+    }
+    .scanner-progress-track {
+      width: 100%;
+      max-width: 460px;
+      height: 16px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 2px;
+      overflow: hidden;
+    }
+    .scanner-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d49b42, #f5c97b, #ff6b8b);
+      transition: width 0.14s linear;
+    }
+    .overflow-alert-box {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      padding: 16px 20px;
       border-radius: 18px;
-      padding: 20px 16px;
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(255, 107, 139, 0.65);
+      background: rgba(140, 29, 51, 0.35);
+      color: #fff9f2;
+      line-height: 1.9;
     }
 
-    .quality-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .quality-icon {
-      font-size: 2rem;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .quality-title {
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .quality-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .counter-card {
+    /* Counter */
+    .glass-panel {
       background: var(--card-glass);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 26px 20px;
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 34px);
       text-align: center;
-      margin-bottom: 44px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
     }
-
-    .counter-card h3 {
-      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
-      font-size: 1.65rem;
-      color: var(--gold);
-      margin-bottom: 8px;
+    .exact-age-banner {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 18px;
     }
-
-    .counter-subtitle {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      max-width: 560px;
-      margin: 0 auto;
+      max-width: 580px;
+      margin: 0 auto 22px;
     }
-
+    @media (max-width: 540px) {
+      .counter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     .counter-box {
-      background: rgba(245, 201, 123, 0.12);
+      background: rgba(245, 201, 123, 0.11);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 14px 8px;
     }
-
     .counter-num {
       font-size: clamp(1.35rem, 4vw, 1.95rem);
       font-weight: 900;
       color: var(--gold);
       display: block;
     }
-
-    .counter-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      display: block;
-    }
-
-    .section-title {
-      text-align: center;
-      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
-      font-size: 1.95rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .section-hint {
-      text-align: center;
+    .counter-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; display: block; }
+    .poetic-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-gold);
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 24px;
+    }
+    .poetic-stats-row strong { color: var(--gold); }
+
+    /* Flip Polaroid Gallery */
+    .gallery-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .action-btn {
+      background: linear-gradient(135deg, #f6d388 0%, #d99b3c 100%);
+      color: #24111c;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(217, 155, 60, 0.3);
+      transition: transform 0.2s ease;
+    }
+    .action-btn:hover { transform: translateY(-2px); }
+    .action-btn.secondary {
+      background: var(--card-glass);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      box-shadow: none;
     }
 
     .polaroid-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 24px;
-      margin-bottom: 48px;
     }
-
-    .polaroid-card {
-      background: #fffdf9;
-      padding: 12px 12px 20px;
-      border-radius: 12px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      color: #3a222d;
-      text-align: center;
+    .polaroid-flip-wrap {
+      perspective: 1000px;
+      height: 335px;
       cursor: pointer;
     }
-
-    .polaroid-card:nth-child(odd) { transform: rotate(-1.6deg); }
-    .polaroid-card:nth-child(even) { transform: rotate(1.6deg); }
-
-    .polaroid-card:hover {
-      transform: rotate(0deg) scale(1.04);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      z-index: 5;
-    }
-
-    .polaroid-card img {
+    .polaroid-flip-inner {
+      position: relative;
       width: 100%;
-      height: 230px;
-      object-fit: cover;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .polaroid-flip-wrap.flipped .polaroid-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #fffdf9;
+      border-radius: 14px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      color: #3a222d;
+    }
+    .polaroid-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #fffaf1 0%, #f9ead3 100%);
+      border: 2px solid rgba(212, 155, 66, 0.55);
+      padding: 20px 18px;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .polaroid-img-frame {
+      position: relative;
+      width: 100%;
+      height: 225px;
       border-radius: 8px;
-      margin-bottom: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #3c182e, #6b2649);
+      margin-bottom: 10px;
+    }
+    .polaroid-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
-
+    .polaroid-zoom-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(19, 8, 18, 0.76);
+      color: #f5c97b;
+      border: 1px solid rgba(245, 201, 123, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-family: 'Vazirmatn', sans-serif;
+      cursor: pointer;
+    }
     .polaroid-caption {
       font-size: 0.92rem;
       font-weight: 700;
       color: #5c3747;
-    }
-
-    .cake-section {
-      background: var(--card-glass);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 32px 20px;
       text-align: center;
-      margin-bottom: 36px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+    .polaroid-subhint {
+      font-size: 0.74rem;
+      color: #936b7b;
+      text-align: center;
+      margin-top: 3px;
     }
 
+    .photo-sync-helper {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(245, 201, 123, 0.12);
+      border: 1px dashed var(--border-gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--cream);
+    }
+
+    /* Scratch Cards */
+    .scratch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .scratch-card {
+      position: relative;
+      height: 175px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: var(--card-glass);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      user-select: none;
+    }
+    .scratch-underneath {
+      position: absolute;
+      inset: 0;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .scratch-underneath .icon { font-size: 1.9rem; }
+    .scratch-underneath .title { font-weight: 800; font-size: 1rem; color: var(--gold); }
+    .scratch-underneath .desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.45s ease;
+    }
+    .scratch-canvas.cleared { opacity: 0; pointer-events: none; }
+
+    /* Interactive Cake + Mic Blow */
     .cake-container {
       position: relative;
-      width: 220px;
-      height: 175px;
+      width: 230px;
+      height: 185px;
       margin: 26px auto 18px;
       cursor: pointer;
       user-select: none;
     }
-
     .candles-row {
       display: flex;
       justify-content: center;
-      gap: 26px;
+      gap: 28px;
       position: relative;
       z-index: 4;
       margin-bottom: -6px;
     }
-
     .candle {
-      width: 12px;
-      height: 44px;
+      width: 13px;
+      height: 46px;
       background: repeating-linear-gradient(45deg, #fff, #fff 5px, #e87a90 5px, #e87a90 10px);
       border-radius: 4px;
       position: relative;
       box-shadow: 0 2px 6px rgba(0,0,0,0.3);
     }
-
     .flame {
       position: absolute;
-      top: -22px;
+      top: -24px;
       left: 50%;
       transform: translateX(-50%);
-      width: 14px;
-      height: 22px;
+      width: 15px;
+      height: 24px;
       background: radial-gradient(circle at 50% 80%, #fff7b2 0%, #ffb703 55%, #fb5607 100%);
       border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      box-shadow: 0 0 16px #ffb703, 0 0 28px #fb8500;
-      animation: flicker 0.6s infinite alternate;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      box-shadow: 0 0 18px #ffb703, 0 0 32px #fb8500;
+      animation: flicker 0.55s infinite alternate;
+      transition: opacity 0.35s ease, transform 0.15s ease;
     }
-
-    .flame.blown-out {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.1);
-      animation: none;
-    }
-
     @keyframes flicker {
       0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
       100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
     }
-
+    .flame.blown-out { opacity: 0; transform: translateX(-50%) scale(0.1); animation: none; }
+    .smoke-puff {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(230, 230, 235, 0.55);
+      filter: blur(3px);
+      pointer-events: none;
+      animation: smokeRise 1.2s ease-out forwards;
+    }
+    @keyframes smokeRise {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.75; }
+      100% { transform: translate(-50%, -48px) scale(2.2); opacity: 0; }
+    }
     .cake-top-tier {
-      width: 150px;
-      height: 46px;
+      width: 156px;
+      height: 48px;
       background: linear-gradient(180deg, #ffd6e0, #f497b6);
       border-radius: 14px 14px 4px 4px;
       margin: 0 auto;
@@ -734,10 +872,9 @@
       z-index: 3;
       box-shadow: inset 0 -6px 0 rgba(190, 75, 115, 0.25);
     }
-
     .cake-bottom-tier {
-      width: 200px;
-      height: 58px;
+      width: 206px;
+      height: 60px;
       background: linear-gradient(180deg, #ffccd5, #e56b8f);
       border-radius: 14px 14px 10px 10px;
       margin: -2px auto 0;
@@ -745,28 +882,135 @@
       z-index: 2;
       box-shadow: 0 10px 25px rgba(0,0,0,0.35);
     }
-
     .cake-plate {
-      width: 230px;
+      width: 236px;
       height: 12px;
       background: linear-gradient(90deg, #d49b42, #f9dea7, #d49b42);
       border-radius: 999px;
       margin: 0 auto;
     }
-
+    .mic-meter-bar {
+      width: min(260px, 80%);
+      height: 8px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      margin: 12px auto 4px;
+      overflow: hidden;
+    }
+    .mic-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f5c97b, #e87a90);
+      transition: width 0.08s linear;
+    }
     .wish-message {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--gold);
-      min-height: 30px;
-      margin-top: 10px;
+      min-height: 28px;
+      margin-top: 12px;
     }
 
-    .lightbox-modal {
+    /* Firefly Wish Jar & Keepsake Postcard */
+    .wish-jar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: center;
+      text-align: right;
+    }
+    @media (max-width: 720px) {
+      .wish-jar-grid { grid-template-columns: 1fr; text-align: center; }
+    }
+    .jar-visual {
+      position: relative;
+      width: 190px;
+      height: 240px;
+      margin: 0 auto;
+      border-radius: 26px 26px 38px 38px;
+      border: 2px solid rgba(245, 201, 123, 0.5);
+      background: radial-gradient(circle at 50% 60%, rgba(245, 201, 123, 0.16), rgba(20, 10, 18, 0.35));
+      box-shadow: inset 0 0 28px rgba(245, 201, 123, 0.15), 0 14px 30px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .jar-lid {
+      width: 126px;
+      height: 20px;
+      margin: 0 auto -4px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(90deg, #b87c2b, #f6d388, #b87c2b);
+    }
+    .firefly-orb {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff9c4 0%, #f5c97b 60%, rgba(245,201,123,0) 100%);
+      box-shadow: 0 0 14px #f5c97b, 0 0 24px #ffd166;
+      animation: fireflyFloat 4.5s ease-in-out infinite;
+    }
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      25% { transform: translate(12px, -14px) scale(1.15); opacity: 1; }
+      50% { transform: translate(-10px, -24px) scale(0.95); opacity: 0.8; }
+      75% { transform: translate(8px, -10px) scale(1.1); opacity: 1; }
+    }
+    .wish-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold);
+      background: rgba(0, 0, 0, 0.18);
+      color: var(--cream);
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    html.theme-day .wish-input {
+      background: rgba(255, 255, 255, 0.85);
+      color: #2b141e;
+    }
+    .quick-wish-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .quick-wish-btn {
+      background: rgba(245, 201, 123, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--cream);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .saved-wishes-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .saved-wish-item {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(245, 201, 123, 0.1);
+      border: 1px solid var(--border-gold);
+      font-size: 0.86rem;
+      color: var(--cream);
+      text-align: right;
+    }
+
+    /* Modals (Lightbox & Cinema Slideshow) */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 4, 8, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 4, 8, 0.94);
+      backdrop-filter: blur(12px);
       z-index: 120;
       display: flex;
       flex-direction: column;
@@ -774,94 +1018,106 @@
       justify-content: center;
       padding: 20px;
     }
-
-    .lightbox-modal img {
-      max-width: min(92vw, 680px);
-      max-height: 75vh;
+    .lightbox-img {
+      max-width: min(92vw, 700px);
+      max-height: 70vh;
       border-radius: 18px;
-      border: 3px solid var(--gold);
+      border: 2px solid var(--gold);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
       object-fit: contain;
     }
-
-    .lightbox-caption {
-      color: #fff9f2;
-      font-size: 1.1rem;
-      margin-top: 16px;
-      text-align: center;
+    .cinema-frame {
+      position: relative;
+      width: min(92vw, 760px);
+      height: min(62vh, 500px);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 201, 123, 0.5);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.85);
+      background: #0d060c;
     }
-
-    .lightbox-close {
-      margin-top: 16px;
-      background: var(--gold);
-      color: #24111c;
-      border: none;
-      padding: 8px 24px;
-      border-radius: 999px;
-      font-family: 'Vazirmatn', sans-serif;
-      font-weight: 700;
-      cursor: pointer;
+    .cinema-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns 7s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+    }
+    .cinema-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 4, 10, 0.88) 0%, rgba(10, 4, 10, 0.2) 45%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      text-align: center;
     }
 
     footer {
       text-align: center;
       color: var(--text-muted);
       font-size: 0.9rem;
-      padding-top: 8px;
+      padding-top: 12px;
     }
   </style>
 </head>
 <body>
-
-  <canvas id="confetti-canvas"></canvas>
-  <div class="particles" id="particles"></div>
-  <div class="petals-layer" id="petals-layer"></div>
+  <canvas id="fireworks-canvas"></canvas>
+  <div id="ambient-particles"></div>
+  <div id="petals-layer"></div>
 
   <div class="top-controls">
-    <button id="music-toggle-btn" class="control-btn hidden" type="button">
-      <span id="music-icon">🔊</span>
-      <span id="music-label">موسیقی در حال پخش</span>
-    </button>
+    <div id="music-controls" class="control-cluster hidden">
+      <button id="music-toggle-btn" class="control-btn" type="button">
+        <span id="music-icon">🔊</span>
+        <span id="music-label">موسیقی در حال پخش</span>
+        <span class="eq-bars" id="eq-bars">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+      </button>
+      <select id="track-select" class="track-select" aria-label="انتخاب قطعه موسیقی">
+        <option value="autumn-mom">🎵 نغمه پاییزی برای مادر</option>
+        <option value="happy-birthday">🎂 تولدت مبارک (پیانو مجلسی)</option>
+        <option value="night-lullaby">🌙 آرامش شب ۲۶ آذر</option>
+      </select>
+    </div>
 
-    <button id="theme-toggle-btn" class="control-btn" type="button" title="تغییر تم رنگی">
-      <span id="theme-icon">☀️</span>
-      <span id="theme-label">تم روز</span>
-    </button>
+    <div class="control-cluster">
+      <button id="theme-toggle-btn" class="control-btn" type="button">
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label">تم روز</span>
+      </button>
+    </div>
   </div>
 
+  <!-- Intro Screen -->
   <section id="intro-screen">
-    <div class="date-badge">✨ ۲۶ آذر • زادروز فرشته زندگی من ✨</div>
+    <div class="date-line">۲۶ آذر · زادروز فرشته زندگی من</div>
 
-    <div class="hero-heart-wrapper" aria-label="قلب با نام مادر">
-      <svg class="hero-heart-svg" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff6b8b" />
-            <stop offset="55%" stop-color="#d62849" />
-            <stop offset="100%" stop-color="#8c1229" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M120 202 C120 202 22 138 22 68 C22 36 47 14 76 14 C96 14 112 25 120 40 C128 25 144 14 164 14 C193 14 218 36 218 68 C218 138 120 202 120 202 Z"
-          fill="url(#heartGrad)"
-          stroke="#f5c97b"
-          stroke-width="4"
-        />
-      </svg>
-      <span class="hero-heart-name">مادر</span>
+    <div class="constellation-box">
+      <canvas id="heart-constellation-canvas" width="330" height="290"></canvas>
+      <div class="constellation-label">مادر</div>
     </div>
 
     <h1 class="hero-title">تولدت مبارک <span>مهربان‌ترین مادر دنیا</span></h1>
     <p class="hero-subtitle">
-      امروز قشنگ‌ترین روز تقویم است؛ روزی که خدا فرشته‌ای مثل تو را به این دنیا هدیه داد. یک سوپرایز کوچک برایت آماده کرده‌ام...
+      امروز قشنگ‌ترین روز تقویم است؛ روزی که خدا فرشته‌ای مثل تو را به این دنیا هدیه داد. با ستاره‌های قلب بالا بازی کن و بعد هدیه‌ات را باز کن...
     </p>
 
     <button id="open-gift-btn" class="open-gift-btn" type="button">
       <span>🎁</span>
-      <span>دیدن هدیه</span>
+      <span>گشودن هدیه جادویی</span>
     </button>
   </section>
 
+  <!-- 3D Envelope Overlay -->
   <div id="envelope-overlay">
     <div class="envelope-stage">
       <div class="envelope" id="envelope-box">
@@ -877,160 +1133,273 @@
     <div class="envelope-hint">در حال باز کردن نامه پر از عشق...</div>
   </div>
 
+  <!-- Main Gift Content -->
   <main id="gift-screen" class="hidden">
-    <article class="letter-wrapper">
-      <div class="letter-wax-seal">❤️</div>
-      <div class="letter-header">
-        <h2>نامه‌ای برای زحمت‌کش‌ترین مادر دنیا</h2>
-        <p>به مناسبت ۲۶ آذر، سالروز شکفتنِ وجودِ پرمهرت</p>
-      </div>
-
-      <div class="typewriter-area" id="typewriter-container">
-        <span id="typed-text"></span><span class="typing-cursor" id="typing-cursor"></span>
-      </div>
-
-      <div style="text-align: left;">
-        <button id="skip-type-btn" class="skip-type-btn" type="button">نمایش کامل متن ⚡</button>
-      </div>
-
-      <div class="letter-signature" id="letter-sign">از طرف طاها ❤️</div>
-    </article>
-
-    <section class="qualities-section">
-      <h3 class="section-title">چرا تو بهترین مادر دنیایی؟ 🌷</h3>
-      <div class="qualities-grid">
-        <div class="quality-card">
-          <span class="quality-icon">🕊️</span>
-          <div class="quality-title">قلبِ بی‌نهایت مهربان</div>
-          <div class="quality-desc">مهربانی تو هیچ مرزی ندارد و همیشه آرامش‌بخش‌ترین پناهگاه من است.</div>
+    <!-- 1. Letter -->
+    <section class="section-block">
+      <article class="letter-wrapper">
+        <div class="letter-wax-seal">❤️</div>
+        <div class="letter-header">
+          <h2>نامه‌ای برای زحمت‌کش‌ترین مادر دنیا</h2>
+          <p>به مناسبت ۲۶ آذر، سالروز شکفتنِ وجودِ پرمهرت</p>
         </div>
-        <div class="quality-card">
-          <span class="quality-icon">🏔️</span>
-          <div class="quality-title">تکیه‌گاهِ همیشگی</div>
-          <div class="quality-desc">در تمام لحظه‌های زندگی، مثل کوه کنارم ایستادی و با دعاهایت راهم را روشن کردی.</div>
+        <div class="typewriter-area"><span id="typed-text"></span><span class="typing-cursor" id="typing-cursor"></span></div>
+        <div style="text-align: left;">
+          <button id="skip-type-btn" class="skip-type-btn" type="button">نمایش کامل متن ⚡</button>
         </div>
-        <div class="quality-card">
-          <span class="quality-icon">✨</span>
-          <div class="quality-title">فداکاریِ بی‌منت</div>
-          <div class="quality-desc">تمام زحمت‌های بی‌دریغت را با تمام وجود حس می‌کنم و همیشه قدردانت هستم.</div>
-        </div>
+        <div class="letter-signature" id="letter-sign">از طرف طاها ❤️</div>
+      </article>
+    </section>
+
+    <!-- 2. Kindness Scanner Portal -->
+    <section class="section-block">
+      <div class="glass-panel">
+        <p style="font-size:0.82rem; font-weight:700; color:var(--gold); margin-bottom:6px;">بخش ویژه و غافلگیری طاها</p>
+        <h3 class="section-title">پلیسِ لبخند · اسکنرِ میزان مهربانی مادر</h3>
+        <p class="section-hint" style="max-width:520px; margin-left:auto; margin-right:auto;">
+          آماده‌ای دستگاهِ پیشرفته اندازه‌گیری مهربانی، میزان مهربانی و گرمای لبخندت را بسنجد؟ وارد صفحه اختصاصی اسکنر شو!
+        </p>
+        <button id="open-scanner-page-btn" class="action-btn" type="button" style="padding:13px 28px; font-size:1rem;">
+          <span>💖</span>
+          <span>اندازه‌گیری میزان مهربانی</span>
+        </button>
       </div>
     </section>
 
-    <section class="counter-card">
-      <h3>روزهایی که دنیا با وجودت زیباتر شد ✨</h3>
-      <p class="counter-subtitle">از ۲۶ آذر سال تولدت تا همین لحظه:</p>
-      <div class="counter-grid">
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-days">---</span>
-          <span class="counter-label">روزِ پرمهر</span>
+    <!-- 3. Age & Poetic Stats -->
+    <section class="section-block">
+      <div class="glass-panel">
+        <h3 class="section-title">روزهایی که دنیا با وجودت زیباتر شد</h3>
+        <p class="exact-age-banner" id="exact-age-banner"></p>
+        <div class="counter-grid">
+          <div class="counter-box">
+            <span class="counter-num tabular-nums" id="cnt-days">---</span>
+            <span class="counter-label">روزِ پرمهر</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-num tabular-nums" id="cnt-hours">--</span>
+            <span class="counter-label">ساعت</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-num tabular-nums" id="cnt-mins">--</span>
+            <span class="counter-label">دقیقه</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-num tabular-nums" id="cnt-secs">--</span>
+            <span class="counter-label">ثانیه</span>
+          </div>
         </div>
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-hours">--</span>
-          <span class="counter-label">ساعت</span>
-        </div>
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-mins">--</span>
-          <span class="counter-label">دقیقه</span>
-        </div>
-        <div class="counter-box">
-          <span class="counter-num" id="cnt-secs">--</span>
-          <span class="counter-label">ثانیه</span>
-        </div>
+        <div class="poetic-stats-row" id="poetic-stats-row"></div>
       </div>
     </section>
 
-    <h3 class="section-title">قاب‌هایی از لبخندِ قشنگت 📸</h3>
-    <p class="section-hint">برای بزرگ‌نمایی روی هر عکس بزنید</p>
-    <div class="polaroid-grid">
-      <div class="polaroid-card" data-src="images/memory-1.jpg" data-caption="سایه‌تان همیشه مستدام و برقرار">
-        <img src="images/memory-1.jpg" alt="سایه‌تان همیشه مستدام و برقرار">
-        <div class="polaroid-caption">سایه‌تان همیشه مستدام و برقرار</div>
-      </div>
-      <div class="polaroid-card" data-src="images/memory-2.jpg" data-caption="لبخندت آرامشِ تمامِ روزهای من است">
-        <img src="images/memory-2.jpg" alt="لبخندت آرامشِ تمامِ روزهای من است">
-        <div class="polaroid-caption">لبخندت آرامشِ تمامِ روزهای من است</div>
-      </div>
-      <div class="polaroid-card" data-src="images/memory-3.jpg" data-caption="با تو هر لحظه تبدیل به خاطره می‌شود">
-        <img src="images/memory-3.jpg" alt="با تو هر لحظه تبدیل به خاطره می‌شود">
-        <div class="polaroid-caption">با تو هر لحظه تبدیل به خاطره می‌شود</div>
-      </div>
-      <div class="polaroid-card" data-src="images/memory-4.jpg" data-caption="گرمای وجودت بهترین هدیه زندگی است">
-        <img src="images/memory-4.jpg" alt="گرمای وجودت بهترین هدیه زندگی است">
-        <div class="polaroid-caption">گرمای وجودت بهترین هدیه زندگی است</div>
-      </div>
-    </div>
+    <!-- 4. Two-Sided 3D Flip Polaroids & Cinema Slideshow -->
+    <section class="section-block">
+      <h3 class="section-title">قاب‌هایی از لبخندِ قشنگت</h3>
+      <p class="section-hint">روی هر عکس بزن تا بچرخد و داستانش را بخوانی · یا فیلم خاطره‌ها را پخش کن</p>
 
-    <section class="cake-section">
-      <h3 class="section-title">یک آرزو کن و شمع‌ها را فوت کن 🎂</h3>
-      <p class="section-hint">روی کیک یا شمع‌ها بزن تا شمع‌ها خاموش شوند!</p>
+      <div class="gallery-actions">
+        <button id="open-cinema-btn" class="action-btn" type="button">🎬 پخش فیلم سینمایی خاطره‌ها</button>
+      </div>
 
-      <div class="cake-container" id="cake-container">
-        <div class="candles-row">
-          <div class="candle"><div class="flame"></div></div>
-          <div class="candle"><div class="flame"></div></div>
-          <div class="candle"><div class="flame"></div></div>
+      <div class="polaroid-grid" id="polaroid-grid"></div>
+
+      <div id="photo-sync-helper" class="photo-sync-helper hidden">
+        <span>اگر عکس‌ها از پوشه زیپ بارگذاری نشدند، آن‌ها را انتخاب کنید تا خودکار با قاب‌ها هماهنگ شوند:</span>
+        <label class="action-btn secondary" style="cursor:pointer;">
+          <span>📂 انتخاب عکس‌ها</span>
+          <input id="manual-photos-input" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+    </section>
+
+    <!-- 5. Gold Foil Scratch Coupons -->
+    <section class="section-block">
+      <h3 class="section-title">کوپن‌های طلایی عشق از طرف طاها</h3>
+      <p class="section-hint">با انگشت یا موس روی کارت‌های طلایی بکش و بتراش تا هدیه‌هایت نمایان شوند!</p>
+      <div class="scratch-grid" id="scratch-grid"></div>
+      <div style="text-align:center; margin-top:16px;">
+        <button id="reveal-all-coupons-btn" class="action-btn secondary" type="button">✨ نمایش همه هدیه‌ها</button>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Cake + Real Microphone Blow + Fireworks -->
+    <section class="section-block">
+      <div class="glass-panel">
+        <h3 class="section-title">یک آرزو کن و شمع‌ها را فوت کن</h3>
+        <p class="section-hint">می‌توانی روی کیک بزنی یا دکمه میکروفون را بزنی و واقعاً به صفحه فوت کنی!</p>
+
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <button id="mic-blow-btn" class="action-btn" type="button">🎤 فعال‌سازی فوت واقعی با میکروفون</button>
+          <button id="cake-blow-btn" class="action-btn secondary" type="button">🎂 فوت / روشن کردن شمع‌ها</button>
         </div>
-        <div class="cake-top-tier"></div>
-        <div class="cake-bottom-tier"></div>
-        <div class="cake-plate"></div>
-      </div>
 
-      <div class="wish-message" id="wish-message"></div>
+        <div id="mic-status" class="section-hint" style="margin-bottom:6px;"></div>
+        <div id="mic-meter-wrap" class="mic-meter-bar hidden"><div id="mic-meter-fill" class="mic-meter-fill"></div></div>
+
+        <div class="cake-container" id="cake-container">
+          <div class="candles-row" id="candles-row">
+            <div class="candle"><div class="flame" data-candle="0"></div></div>
+            <div class="candle"><div class="flame" data-candle="1"></div></div>
+            <div class="candle"><div class="flame" data-candle="2"></div></div>
+          </div>
+          <div class="cake-top-tier"></div>
+          <div class="cake-bottom-tier"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="wish-message" id="wish-message"></div>
+      </div>
+    </section>
+
+    <!-- 7. Firefly Wish Jar & PNG Keepsake Card -->
+    <section class="section-block">
+      <div class="glass-panel">
+        <h3 class="section-title">شیشه آرزوهای نورانی ۲۶ آذر</h3>
+        <p class="section-hint">آرزوی امسالت را بنویس تا در شیشه بماند و به عنوان کارت یادگاری دانلودش کن</p>
+
+        <div class="wish-jar-grid">
+          <div>
+            <div class="jar-lid"></div>
+            <div class="jar-visual" id="firefly-jar"></div>
+          </div>
+          <div>
+            <input id="wish-input" class="wish-input" type="text" placeholder="آرزوی قشنگت برای امسال را بنویس..." />
+            <div class="quick-wish-list" id="quick-wish-list"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="save-wish-btn" class="action-btn" type="button">✨ ثبت در شیشه آرزوها</button>
+              <button id="download-postcard-btn" class="action-btn secondary" type="button">🖼️ دانلود کارت‌پستال یادگاری</button>
+            </div>
+            <div class="saved-wishes-list" id="saved-wishes-list"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer>
-      ساخته شده با عشق بی‌نهایت از طرف طاها برای تولد ۲۶ آذر ❤️
+      ساخته شده با عشق بی‌نهایت از طرف طاها برای تولد ۲۶ آذر مادر عزیزش ❤️
     </footer>
   </main>
 
-  <div id="lightbox-modal" class="lightbox-modal hidden">
-    <img id="lightbox-img" src="" alt="بزرگ‌نمایی خاطره" />
-    <div id="lightbox-caption" class="lightbox-caption"></div>
-    <button id="lightbox-close-btn" class="lightbox-close" type="button">بستن</button>
+  <!-- Dedicated Kindness Scanner Page -->
+  <section id="scanner-page" class="hidden">
+    <div style="margin-bottom:20px;">
+      <button id="back-from-scanner-btn" class="action-btn secondary" type="button">
+        <span>↩️</span>
+        <span>بازگشت به صفحه اصلی هدیه</span>
+      </button>
+    </div>
+
+    <div class="scanner-box" id="scanner-box">
+      <div id="scanner-sweep" class="scanner-sweep hidden"></div>
+      <p style="font-size:0.9rem; font-weight:700; color:var(--gold); margin-bottom:6px;">
+        پلیسِ لبخند · اسکنرِ میزان مهربانی مادر
+      </p>
+      <h2 class="font-display" style="font-size:clamp(1.85rem,4.5vw,2.6rem); color:var(--cream); margin-bottom:10px;">
+        سنجشِ فرازمینیِ مهربانی و لبخند
+      </h2>
+      <p style="max-width:520px; margin:0 auto 24px; font-size:0.92rem; line-height:1.85; color:var(--text-muted);">
+        این دستگاهِ ویژه برای اندازه‌گیریِ دقیقِ مهربانی، گرمای لبخند و عشقِ مادر متولد ۲۶ آذر ۱۳۶۷ طراحی شده است. آماده‌اید؟
+      </p>
+
+      <div class="radar-wrap">
+        <div class="radar-ring" id="radar-ring"></div>
+        <div class="radar-core" id="radar-core">
+          <span id="radar-icon" style="font-size:2.1rem; margin-bottom:4px;">😊</span>
+          <span id="radar-percent" class="tabular-nums" style="font-size:1.45rem; font-weight:900;">۰٪</span>
+        </div>
+      </div>
+
+      <div style="max-width:460px; margin:0 auto 6px; display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted);">
+        <span>شاخص استاندارد: ۰٪ تا ۱۰۰٪</span>
+        <span id="scanner-label-pct" class="tabular-nums" style="color:var(--gold); font-weight:700;">۰٪</span>
+      </div>
+      <div class="scanner-progress-track">
+        <div class="scanner-progress-fill" id="scanner-progress-fill"></div>
+      </div>
+
+      <div id="scanner-status-text" style="min-height:42px; margin:16px auto 22px; font-size:0.96rem; font-weight:600; color:var(--gold);">
+        روی دکمه «اسکن کن» بزنید تا پلیسِ لبخند کارش را شروع کند!
+      </div>
+
+      <div id="overflow-alert-box" class="overflow-alert-box hidden">
+        <div style="font-size:1.05rem; font-weight:800; color:#ffd166; margin-bottom:6px;">🚨 هشدار سیستم!</div>
+        <div style="font-size:1rem; font-weight:700;">
+          میزان مهربانی از حد مجاز (۱۰۰٪) سرریز شده و هیچ دستگاهی توان اندازه‌گیری‌اش را ندارد! ❤️✨
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button id="start-scan-btn" class="action-btn" type="button" style="padding:13px 32px; font-size:1rem;">
+          <span>🔍</span>
+          <span>اسکن کن</span>
+        </button>
+        <button id="back-after-scan-btn" class="action-btn secondary hidden" type="button">
+          <span>↩️</span>
+          <span>بازگشت به ادامه هدیه</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-overlay hidden">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="بزرگ‌نمایی خاطره" />
+    <div id="lightbox-caption" style="color:#fff9f2; font-size:1.1rem; font-weight:700; margin-top:14px; text-align:center;"></div>
+    <div id="lightbox-story" style="color:rgba(255,249,242,0.82); font-size:0.92rem; max-width:520px; margin-top:8px; text-align:center; line-height:1.8;"></div>
+    <button id="lightbox-close-btn" class="action-btn" style="margin-top:16px;" type="button">بستن</button>
+  </div>
+
+  <!-- Cinema Slideshow Modal -->
+  <div id="cinema-modal" class="modal-overlay hidden">
+    <div class="cinema-frame">
+      <img id="cinema-img" src="" alt="فیلم خاطره‌ها" />
+      <div class="cinema-scrim">
+        <div id="cinema-date" style="color:#f5c97b; font-size:0.85rem; margin-bottom:4px;"></div>
+        <div id="cinema-caption" style="color:#fff9f2; font-size:1.25rem; font-weight:800; margin-bottom:6px;"></div>
+        <div id="cinema-story" style="color:rgba(255,249,242,0.88); font-size:0.92rem; line-height:1.7;"></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center;">
+      <button id="cinema-prev-btn" class="action-btn secondary" type="button">قبلی</button>
+      <button id="cinema-next-btn" class="action-btn secondary" type="button">بعدی</button>
+      <button id="cinema-close-btn" class="action-btn" type="button">خروج از حالت سینما</button>
+    </div>
   </div>
 
   <script>
-    const fullLetterText = [
-      "مادر عزیزم، قشنگ‌ترین بهانه‌ی زندگی من؛",
-      "",
-      "امروز ۲۶ آذر است؛ روزی که دنیا با آمدن تو زیباتر و مهربان‌تر شد. هر چقدر فکر می‌کنم، هیچ واژه‌ای پیدا نمی‌کنم که بتواند ذره‌ای از خوبی‌ها، صبوری‌ها و زحمت‌های بی‌دریغ تو را توصیف کند.",
-      "",
-      "تو همیشه مثل یک کوه پشت من بودی و با لبخندت تمام خستگی‌ها و نگرانی‌هایم را از بین بردی. هر موفقیت و آرامشی که در زندگی دارم، مدیون دعاهای خیر و دست‌های پرمهر توست.",
-      "",
-      "در این روز عزیز، از صمیم قلب برایت سلامتی، دلِ شاد و عمری طولانی و باعزت آرزو می‌کنم. امیدوارم همیشه سایه‌ات بالای سرم باشد و لبخند از روی ماهت هیچ‌وقت کم نشود.",
-      "",
-      "تولدت هزاران بار مبارک، تمامِ دنیای من."
-    ].join("\n");
+    const GIFT_DATA = {"birthDateIso":"1988-12-17T00:00:00","letterText":"مادر عزیزم، قشنگ‌ترین بهانه‌ی زندگی من؛\n\nامروز ۲۶ آذر است؛ روزی که دنیا با آمدن تو زیباتر و مهربان‌تر شد. هر چقدر فکر می‌کنم، هیچ واژه‌ای پیدا نمی‌کنم که بتواند ذره‌ای از خوبی‌ها، صبوری‌ها و زحمت‌های بی‌دریغ تو را توصیف کند.\n\nتو همیشه مثل یک کوه پشت من بودی و با لبخندت تمام خستگی‌ها و نگرانی‌هایم را از بین بردی. هر موفقیت و آرامشی که در زندگی دارم، مدیون دعاهای خیر و دست‌های پرمهر توست.\n\nدر این روز عزیز، از صمیم قلب برایت سلامتی، دلِ شاد و عمری طولانی و باعزت آرزو می‌کنم. امیدوارم همیشه سایه‌ات بالای سرم باشد و لبخند از روی ماهت هیچ‌وقت کم نشود.\n\nتولدت هزاران بار مبارک، تمامِ دنیای من.","photos":[{"id":1,"candidates":["images/memory-1.jpg","memory-1.jpg","images/memory-1.jpeg","images/memory-1.png","memory-1_a3aef875.jpg"],"caption":"سایه‌تان همیشه مستدام و برقرار","story":"عکسی پر از آرامش و عشق در کنار پدر؛ دو ستون محکمِ خانه که تمام گرمای زندگی‌مان از لبخند و هم‌دلیِ شماست.","dateLabel":"قابِ عشق و آرامش خانه","objectPosition":"50% 22%","moodEmoji":"🏡"},{"id":2,"candidates":["images/memory-2.jpg","memory-2.jpg","images/memory-2.jpeg","images/memory-2.png","memory-2_d0d75f39.jpg"],"caption":"لبخندت آرامشِ تمامِ روزهای من است","story":"کنار هم بودنِ ما همیشه قشنگ‌ترین قاب دنیاست؛ از روزهای کودکی تا همیشه، آغوش و لبخند تو امن‌ترین جای جهان است.","dateLabel":"روزهای گرمِ زمستانی کنار تو","objectPosition":"50% 24%","moodEmoji":"🧣"},{"id":3,"candidates":["images/memory-3.jpg","memory-3.jpg","images/memory-3.jpeg","images/memory-3.png","memory-3_2b332e26.jpg"],"caption":"با تو هر لحظه تبدیل به خاطره می‌شود","story":"روزهای جشن و عید کنار تو معنای واقعی شادی پیدا می‌کنند؛ همیشه شیک، مهربان و پرانرژی مثل خودِ بهار!","dateLabel":"یادگاریِ یک روزِ جشن و شادی","objectPosition":"50% 22%","moodEmoji":"🌷"},{"id":4,"candidates":["images/memory-4.jpg","memory-4.jpg","images/memory-4.jpeg","images/memory-4.png","memory-4_16955f11.jpg"],"caption":"گرمای وجودت بهترین هدیه زندگی است","story":"آغوشی که همه‌ی دنیای ما را در خودش جا داده؛ عشقِ بی‌منت تو به ما بزرگ‌ترین ثروت زندگی‌مان است.","dateLabel":"در آغوشِ امنِ مادر","objectPosition":"50% 28%","moodEmoji":"🤍"}],"coupons":[{"id":"dinner","icon":"🍽️","title":"شام ویژه به انتخاب تو","description":"هر غذایی که دلت بخواهد، با دست‌پخت یا دعوتِ کامل از طرف طاها!","badge":"کوپن طلایی ۱"},{"id":"rest","icon":"☕","title":"یک روز استراحتِ کامل","description":"یک روز تمام هیچ کار خانه‌ای انجام نده؛ چای و پذیرایی با من است.","badge":"کوپن طلایی ۲"},{"id":"walk","icon":"🌸","title":"گشت‌وگذار و بستنی دونفره","description":"یک عصرِ دل‌نشینِ مادر و پسری با کلی حرف و خنده و خوراکی.","badge":"کوپن طلایی ۳"},{"id":"hugs","icon":"🫂","title":"بغل و بوسه بی‌نهایت","description":"قابل استفاده در هر ساعت از شبانه‌روز، بدون تاریخ انقضا!","badge":"کوپن همیشگی"}],"quickWishes":["سلامتی و دلِ خوش در کنار خانواده‌ام","موفقیت و خوشبختیِ همیشگی بچه‌هایم","سفرهای قشنگ و روزهای پر از خنده","آرامش و برکتِ همیشگی در خانه‌مان"]};
+    const resolvedPhotoSrcs = {};
 
-    const particlesContainer = document.getElementById('particles');
+    // 1. Ambient Particles & Petals
+    const particlesEl = document.getElementById('ambient-particles');
     for (let i = 0; i < 24; i++) {
       const p = document.createElement('div');
       p.className = 'particle';
-      const size = Math.random() * 7 + 4;
-      p.style.width = size + 'px';
-      p.style.height = size + 'px';
+      const s = Math.random() * 6 + 4;
+      p.style.width = s + 'px';
+      p.style.height = s + 'px';
       p.style.left = Math.random() * 100 + '%';
       p.style.animationDuration = (Math.random() * 10 + 9) + 's';
       p.style.animationDelay = (Math.random() * 8) + 's';
-      particlesContainer.appendChild(p);
+      particlesEl.appendChild(p);
     }
 
-    const petalsLayer = document.getElementById('petals-layer');
+    const petalsEl = document.getElementById('petals-layer');
     for (let i = 0; i < 14; i++) {
       const petal = document.createElement('div');
       petal.className = 'rose-petal';
       petal.style.left = Math.random() * 100 + '%';
       petal.style.animationDuration = (Math.random() * 9 + 11) + 's';
       petal.style.animationDelay = (Math.random() * 10) + 's';
-      petalsLayer.appendChild(petal);
+      petalsEl.appendChild(petal);
     }
 
-    let lastSparkleTime = 0;
+    let lastSparkle = 0;
     document.addEventListener('pointerdown', (e) => {
       const now = Date.now();
-      if (now - lastSparkleTime < 80) return;
-      lastSparkleTime = now;
+      if (now - lastSparkle < 90) return;
+      lastSparkle = now;
       const icons = ['❤️', '✨', '🌸'];
       const el = document.createElement('div');
       el.className = 'touch-sparkle';
@@ -1041,309 +1410,692 @@
       setTimeout(() => el.remove(), 900);
     });
 
-    let audioCtx = null;
-    let isPlaying = false;
-    let melodyTimer = null;
+    // 2. Constellation Particle Heart on Intro
+    (function initConstellation() {
+      const canvas = document.getElementById('heart-constellation-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const cx = W / 2;
+      const cy = H / 2 - 6;
+      const stars = [];
+      let pointer = { x: -999, y: -999 };
 
-    const emotionalPiece = [
-      { notes: [220.00, 329.63, 440.00, 523.25], dur: 0.65, mel: 659.25 },
-      { notes: [329.63], dur: 0.45 },
-      { notes: [440.00], dur: 0.45, mel: 587.33 },
-      { notes: [523.25], dur: 0.65, mel: 523.25 },
-
-      { notes: [174.61, 261.63, 349.23], dur: 0.65, mel: 493.88 },
-      { notes: [261.63], dur: 0.45 },
-      { notes: [349.23], dur: 0.45, mel: 523.25 },
-      { notes: [440.00], dur: 0.75, mel: 587.33 },
-
-      { notes: [130.81, 261.63, 329.63], dur: 0.65, mel: 659.25 },
-      { notes: [261.63], dur: 0.45 },
-      { notes: [392.00], dur: 0.45, mel: 783.99 },
-      { notes: [523.25], dur: 0.75, mel: 659.25 },
-
-      { notes: [196.00, 293.66, 392.00], dur: 0.65, mel: 587.33 },
-      { notes: [293.66], dur: 0.45 },
-      { notes: [392.00], dur: 0.45, mel: 523.25 },
-      { notes: [493.88], dur: 0.85, mel: 493.88 },
-
-      { notes: [220.00, 329.63, 440.00], dur: 0.65, mel: 880.00 },
-      { notes: [329.63], dur: 0.45 },
-      { notes: [523.25], dur: 0.45, mel: 783.99 },
-      { notes: [440.00], dur: 0.75, mel: 659.25 },
-
-      { notes: [174.61, 261.63, 349.23], dur: 0.65, mel: 587.33 },
-      { notes: [261.63], dur: 0.45, mel: 523.25 },
-      { notes: [196.00, 293.66, 392.00], dur: 0.65, mel: 493.88 },
-      { notes: [220.00, 329.63, 440.00], dur: 1.55, mel: 440.00 }
-    ];
-
-    function playWarmPianoTone(freq, duration, volume) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-
-      const oscMain = audioCtx.createOscillator();
-      const oscHarmonic = audioCtx.createOscillator();
-      const oscSub = audioCtx.createOscillator();
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1650, now);
-      filter.frequency.exponentialRampToValueAtTime(520, now + duration + 1.4);
-
-      const gain = audioCtx.createGain();
-      const harmGain = audioCtx.createGain();
-      const subGain = audioCtx.createGain();
-
-      const delay = audioCtx.createDelay();
-      const feedback = audioCtx.createGain();
-      delay.delayTime.value = 0.34;
-      feedback.gain.value = 0.28;
-
-      oscMain.type = 'sine';
-      oscMain.frequency.setValueAtTime(freq, now);
-
-      oscHarmonic.type = 'triangle';
-      oscHarmonic.frequency.setValueAtTime(freq * 2, now);
-      harmGain.gain.setValueAtTime(0.06, now);
-
-      oscSub.type = 'sine';
-      oscSub.frequency.setValueAtTime(freq * 0.5, now);
-      subGain.gain.setValueAtTime(0.08, now);
-
-      gain.gain.setValueAtTime(0.0008, now);
-      gain.gain.linearRampToValueAtTime(volume, now + 0.045);
-      gain.gain.exponentialRampToValueAtTime(0.0005, now + duration + 1.6);
-
-      oscMain.connect(filter);
-      oscHarmonic.connect(harmGain);
-      harmGain.connect(filter);
-      oscSub.connect(subGain);
-      subGain.connect(filter);
-
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      gain.connect(delay);
-      delay.connect(feedback);
-      feedback.connect(delay);
-      delay.connect(audioCtx.destination);
-
-      oscMain.start(now);
-      oscHarmonic.start(now);
-      oscSub.start(now);
-
-      const stopAt = now + duration + 1.7;
-      oscMain.stop(stopAt);
-      oscHarmonic.stop(stopAt);
-      oscSub.stop(stopAt);
-    }
-
-    let stepIdx = 0;
-    function scheduleEmotionalMusic() {
-      if (!isPlaying) return;
-      const step = emotionalPiece[stepIdx];
-
-      step.notes.forEach((n, i) => {
-        setTimeout(() => {
-          if (isPlaying) playWarmPianoTone(n, step.dur + 0.5, 0.09);
-        }, i * 45);
-      });
-
-      if (step.mel) {
-        playWarmPianoTone(step.mel, step.dur + 0.7, 0.19);
+      for (let i = 0; i < 190; i++) {
+        const t = (i / 190) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const scale = 7.4 + (i % 3) * 0.45;
+        const tx = cx + hx * scale;
+        const ty = cy + hy * scale;
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          tx, ty,
+          vx: 0, vy: 0,
+          r: Math.random() * 2 + 1.2,
+          color: i % 3 === 0 ? '#f5c97b' : (i % 2 === 0 ? '#ff6b8b' : '#fff5e4'),
+          phase: Math.random() * Math.PI * 2
+        });
       }
 
-      stepIdx = (stepIdx + 1) % emotionalPiece.length;
-      const nextDelay = stepIdx === 0 ? 1400 : step.dur * 880;
-      melodyTimer = setTimeout(scheduleEmotionalMusic, nextDelay);
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * W;
+        pointer.y = ((e.clientY - rect.top) / rect.height) * H;
+      });
+      canvas.addEventListener('pointerleave', () => { pointer.x = -999; pointer.y = -999; });
+
+      function animate(time) {
+        ctx.clearRect(0, 0, W, H);
+        const beat = 1 + Math.sin(time * 0.0032) * 0.045;
+        for (const s of stars) {
+          const targetX = cx + (s.tx - cx) * beat;
+          const targetY = cy + (s.ty - cy) * beat;
+          const dxp = s.x - pointer.x;
+          const dyp = s.y - pointer.y;
+          const distP = Math.hypot(dxp, dyp);
+          if (distP < 48 && distP > 0.1) {
+            const force = (48 - distP) * 0.14;
+            s.vx += (dxp / distP) * force;
+            s.vy += (dyp / distP) * force;
+          }
+          s.vx += (targetX - s.x) * 0.065;
+          s.vy += (targetY - s.y) * 0.065;
+          s.vx *= 0.82;
+          s.vy *= 0.82;
+          s.x += s.vx;
+          s.y += s.vy;
+
+          const glow = 0.65 + 0.35 * Math.sin(time * 0.005 + s.phase);
+          ctx.globalAlpha = glow;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    // 3. Polyphonic 3-Track Web Audio Synthesizer
+    const TRACKS = {
+      'autumn-mom': [
+        { notes: [220.0, 329.63, 440.0], mel: 659.25, bell: 1318.51, dur: 0.68 },
+        { notes: [329.63], mel: 698.46, dur: 0.42 },
+        { notes: [440.0], mel: 659.25, dur: 0.42 },
+        { notes: [523.25], mel: 587.33, dur: 0.65 },
+        { notes: [174.61, 261.63, 349.23], mel: 523.25, bell: 1046.5, dur: 0.68 },
+        { notes: [261.63], mel: 587.33, dur: 0.42 },
+        { notes: [349.23], mel: 659.25, dur: 0.42 },
+        { notes: [440.0], mel: 523.25, dur: 0.72 },
+        { notes: [130.81, 261.63, 329.63], mel: 783.99, bell: 1567.98, dur: 0.68 },
+        { notes: [261.63], mel: 659.25, dur: 0.42 },
+        { notes: [392.0], mel: 587.33, dur: 0.42 },
+        { notes: [523.25], mel: 659.25, dur: 0.72 },
+        { notes: [196.0, 293.66, 392.0], mel: 587.33, dur: 0.68 },
+        { notes: [293.66], mel: 523.25, dur: 0.42 },
+        { notes: [392.0], mel: 493.88, dur: 0.42 },
+        { notes: [493.88], mel: 440.0, dur: 0.85 },
+        { notes: [220.0, 329.63, 440.0], mel: 880.0, bell: 1760.0, dur: 0.68 },
+        { notes: [329.63], mel: 783.99, dur: 0.42 },
+        { notes: [523.25], mel: 659.25, dur: 0.42 },
+        { notes: [440.0], mel: 587.33, dur: 0.72 },
+        { notes: [174.61, 261.63, 349.23], mel: 523.25, dur: 0.68 },
+        { notes: [261.63], mel: 493.88, dur: 0.42 },
+        { notes: [196.0, 293.66, 392.0], mel: 493.88, dur: 0.68 },
+        { notes: [220.0, 329.63, 440.0], mel: 440.0, bell: 880.0, dur: 1.5 }
+      ],
+      'happy-birthday': [
+        { notes: [174.61, 261.63], mel: 523.25, bell: 1046.5, dur: 0.36 },
+        { notes: [261.63], mel: 523.25, dur: 0.24 },
+        { notes: [174.61, 261.63, 349.23], mel: 587.33, dur: 0.55 },
+        { notes: [261.63, 349.23], mel: 523.25, dur: 0.55 },
+        { notes: [174.61, 261.63], mel: 698.46, bell: 1396.91, dur: 0.55 },
+        { notes: [130.81, 196.0, 261.63, 329.63], mel: 659.25, dur: 1.05 },
+        { notes: [130.81, 261.63], mel: 523.25, dur: 0.36 },
+        { notes: [261.63], mel: 523.25, dur: 0.24 },
+        { notes: [130.81, 261.63, 329.63], mel: 587.33, dur: 0.55 },
+        { notes: [261.63, 329.63], mel: 523.25, dur: 0.55 },
+        { notes: [130.81, 261.63], mel: 783.99, bell: 1567.98, dur: 0.55 },
+        { notes: [174.61, 261.63, 349.23], mel: 698.46, dur: 1.05 },
+        { notes: [174.61, 261.63], mel: 523.25, dur: 0.36 },
+        { notes: [261.63], mel: 523.25, dur: 0.24 },
+        { notes: [174.61, 261.63, 349.23], mel: 1046.5, bell: 2093.0, dur: 0.55 },
+        { notes: [261.63, 349.23], mel: 880.0, dur: 0.55 },
+        { notes: [233.08, 293.66, 349.23], mel: 698.46, dur: 0.55 },
+        { notes: [293.66, 349.23], mel: 659.25, dur: 0.55 },
+        { notes: [233.08, 293.66], mel: 587.33, dur: 0.85 },
+        { notes: [233.08, 293.66], mel: 932.33, bell: 1864.66, dur: 0.36 },
+        { notes: [293.66], mel: 932.33, dur: 0.24 },
+        { notes: [174.61, 261.63, 349.23], mel: 880.0, dur: 0.55 },
+        { notes: [130.81, 261.63, 329.63], mel: 698.46, dur: 0.55 },
+        { notes: [130.81, 196.0, 261.63], mel: 783.99, dur: 0.55 },
+        { notes: [174.61, 261.63, 349.23], mel: 698.46, bell: 1396.91, dur: 1.45 }
+      ],
+      'night-lullaby': [
+        { notes: [196.0, 293.66, 392.0], mel: 587.33, bell: 1174.66, dur: 0.9 },
+        { notes: [246.94, 392.0], mel: 493.88, dur: 0.85 },
+        { notes: [164.81, 246.94, 329.63], mel: 659.25, bell: 1318.51, dur: 0.9 },
+        { notes: [246.94, 329.63], mel: 587.33, dur: 0.85 },
+        { notes: [130.81, 196.0, 329.63], mel: 523.25, dur: 0.9 },
+        { notes: [146.83, 220.0, 293.66], mel: 493.88, dur: 0.9 },
+        { notes: [196.0, 246.94, 392.0], mel: 392.0, bell: 783.99, dur: 1.55 }
+      ]
+    };
+
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlaying = false;
+    let currentTrack = 'autumn-mom';
+    let stepIdx = 0;
+    let melodyTimer = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return false;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.85;
+        const comp = audioCtx.createDynamicsCompressor();
+        const delay = audioCtx.createDelay();
+        delay.delayTime.value = 0.34;
+        const fb = audioCtx.createGain();
+        fb.gain.value = 0.28;
+        const wet = audioCtx.createGain();
+        wet.gain.value = 0.32;
+        delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(comp);
+        masterGain.connect(comp); masterGain.connect(delay);
+        comp.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return true;
+    }
+
+    function playTone(freq, dur, vol, bell = false) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      if (bell) {
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(vol, now + 0.015);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur + 1.0);
+        osc.connect(env); env.connect(masterGain);
+        osc.start(now); osc.stop(now + dur + 1.05);
+        return;
+      }
+      const oscH = audioCtx.createOscillator();
+      const hg = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1850, now);
+      filter.frequency.exponentialRampToValueAtTime(520, now + dur + 1.2);
+      oscH.type = 'triangle';
+      oscH.frequency.setValueAtTime(freq * 2, now);
+      hg.gain.setValueAtTime(0.07, now);
+      env.gain.setValueAtTime(0.0005, now);
+      env.gain.linearRampToValueAtTime(vol, now + 0.035);
+      env.gain.exponentialRampToValueAtTime(0.0005, now + dur + 1.3);
+      osc.connect(filter); oscH.connect(hg); hg.connect(filter);
+      filter.connect(env); env.connect(masterGain);
+      osc.start(now); oscH.start(now);
+      osc.stop(now + dur + 1.4); oscH.stop(now + dur + 1.4);
+    }
+
+    function pulseEq(active) {
+      const bars = document.querySelectorAll('#eq-bars .eq-bar');
+      bars.forEach((b) => {
+        b.style.height = active ? (Math.floor(Math.random() * 10) + 4) + 'px' : '3px';
+      });
+    }
+
+    function scheduleMusic() {
+      if (!isPlaying) return;
+      const piece = TRACKS[currentTrack];
+      const step = piece[stepIdx % piece.length];
+      step.notes.forEach((n, i) => setTimeout(() => isPlaying && playTone(n, step.dur + 0.4, 0.085), i * 42));
+      if (step.mel) playTone(step.mel, step.dur + 0.6, 0.16);
+      if (step.bell) setTimeout(() => isPlaying && playTone(step.bell, step.dur + 0.6, 0.045, true), 65);
+      pulseEq(true);
+      stepIdx = (stepIdx + 1) % piece.length;
+      melodyTimer = setTimeout(scheduleMusic, stepIdx === 0 ? 1150 : step.dur * 840);
     }
 
     function startMusic() {
-      try {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-          }
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        if (!isPlaying && audioCtx) {
-          isPlaying = true;
-          scheduleEmotionalMusic();
-        }
-      } catch (err) {
-        console.warn('Audio init skipped:', err);
-      }
+      if (!ensureAudio()) return;
+      if (!isPlaying) { isPlaying = true; scheduleMusic(); }
       updateMusicUI();
     }
-
     function stopMusic() {
       isPlaying = false;
       clearTimeout(melodyTimer);
+      pulseEq(false);
       updateMusicUI();
     }
-
-    function toggleMusic() {
-      isPlaying ? stopMusic() : startMusic();
-    }
-
     function updateMusicUI() {
       document.getElementById('music-icon').textContent = isPlaying ? '🔊' : '🔇';
       document.getElementById('music-label').textContent = isPlaying ? 'موسیقی در حال پخش' : 'پخش موسیقی';
     }
 
-    let charIndex = 0;
-    let typingTimer = null;
-    let isTypingDone = false;
+    // 4. Letter Typewriter & Envelope Sequence
+    let charIdx = 0;
+    let typeTimer = null;
+    let typingDone = false;
 
     function startTypewriter() {
-      const typedEl = document.getElementById('typed-text');
-      const cursorEl = document.getElementById('typing-cursor');
-      const signEl = document.getElementById('letter-sign');
-      const skipBtn = document.getElementById('skip-type-btn');
-
-      function typeStep() {
-        if (isTypingDone) return;
-        if (charIndex < fullLetterText.length) {
-          const ch = fullLetterText.charAt(charIndex);
-          typedEl.textContent += ch;
-          charIndex++;
-
-          let delay = 36;
-          if (ch === '\n') delay = 300;
-          else if (ch === '؛' || ch === '،') delay = 170;
-          else if (ch === '.') delay = 240;
-
-          typingTimer = setTimeout(typeStep, delay);
+      const el = document.getElementById('typed-text');
+      const cur = document.getElementById('typing-cursor');
+      const sign = document.getElementById('letter-sign');
+      const skip = document.getElementById('skip-type-btn');
+      function step() {
+        if (typingDone) return;
+        if (charIdx < GIFT_DATA.letterText.length) {
+          const ch = GIFT_DATA.letterText.charAt(charIdx++);
+          el.textContent += ch;
+          let d = 34;
+          if (ch === '\n') d = 280;
+          else if (ch === '؛' || ch === '،') d = 160;
+          else if (ch === '.') d = 220;
+          typeTimer = setTimeout(step, d);
         } else {
-          isTypingDone = true;
-          cursorEl.style.display = 'none';
-          skipBtn.style.display = 'none';
-          signEl.classList.add('revealed');
+          typingDone = true;
+          cur.style.display = 'none';
+          skip.style.display = 'none';
+          sign.classList.add('revealed');
         }
       }
-      typeStep();
+      step();
     }
 
-    function finishTypewriterImmediately() {
-      isTypingDone = true;
-      clearTimeout(typingTimer);
-      document.getElementById('typed-text').textContent = fullLetterText;
+    function finishTypewriter() {
+      typingDone = true;
+      clearTimeout(typeTimer);
+      document.getElementById('typed-text').textContent = GIFT_DATA.letterText;
       document.getElementById('typing-cursor').style.display = 'none';
       document.getElementById('skip-type-btn').style.display = 'none';
       document.getElementById('letter-sign').classList.add('revealed');
     }
 
     let giftOpened = false;
-    function startEnvelopeSequence() {
+    function openGift() {
       if (giftOpened) return;
       giftOpened = true;
-
-      const intro = document.getElementById('intro-screen');
-      const overlay = document.getElementById('envelope-overlay');
-      const envelopeBox = document.getElementById('envelope-box');
-      const gift = document.getElementById('gift-screen');
-      const musicBtn = document.getElementById('music-toggle-btn');
-
       startMusic();
-      intro.classList.add('fade-out');
+      const intro = document.getElementById('intro-screen');
+      const envOverlay = document.getElementById('envelope-overlay');
+      const envBox = document.getElementById('envelope-box');
+      const gift = document.getElementById('gift-screen');
+      const mc = document.getElementById('music-controls');
 
+      intro.classList.add('fade-out');
       setTimeout(() => {
         intro.classList.add('hidden');
-        overlay.classList.add('active');
-
+        envOverlay.classList.add('active');
+        setTimeout(() => envBox.classList.add('open'), 320);
         setTimeout(() => {
-          envelopeBox.classList.add('open');
-        }, 350);
-
-        setTimeout(() => {
-          overlay.classList.remove('active');
+          envOverlay.classList.remove('active');
           gift.classList.remove('hidden');
-          musicBtn.classList.remove('hidden');
+          mc.classList.remove('hidden');
           window.scrollTo({ top: 0, behavior: 'smooth' });
           requestAnimationFrame(() => {
             gift.classList.add('visible');
             startTypewriter();
+            initScratchCanvases();
           });
-        }, 1900);
-      }, 450);
+        }, 1850);
+      }, 420);
     }
 
-    const birthDate = new Date(1981, 11, 17, 0, 0, 0);
-    function updateBirthCounter() {
+    // 5. Exact Jalali Age Counter (26 Azar 1367), Polaroid Gallery with Smart Auto-Sync
+    function getPersianYMD(date) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-u-ca-persian', {
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric'
+        }).formatToParts(date);
+        return {
+          year: Number(parts.find((p) => p.type === 'year').value),
+          month: Number(parts.find((p) => p.type === 'month').value),
+          day: Number(parts.find((p) => p.type === 'day').value)
+        };
+      } catch {
+        return { year: date.getFullYear() - 621, month: date.getMonth() + 1, day: date.getDate() };
+      }
+    }
+
+    const birthDate = new Date(GIFT_DATA.birthDateIso);
+    function updateAgeCounter() {
       const now = new Date();
       const diffMs = Math.max(0, now - birthDate);
-
       const totalSecs = Math.floor(diffMs / 1000);
       const days = Math.floor(totalSecs / 86400);
       const hours = Math.floor((totalSecs % 86400) / 3600);
       const mins = Math.floor((totalSecs % 3600) / 60);
       const secs = totalSecs % 60;
 
+      const birthP = { year: 1367, month: 9, day: 26 };
+      const nowP = getPersianYMD(now);
+      let years = nowP.year - birthP.year;
+      let months = nowP.month - birthP.month;
+      let remDays = nowP.day - birthP.day;
+      if (remDays < 0) {
+        months--;
+        const prevMonthLen = (nowP.month - 1 >= 1 && nowP.month - 1 <= 6) ? 31 : 30;
+        remDays += prevMonthLen;
+      }
+      if (months < 0) { years--; months += 12; }
+
+      document.getElementById('exact-age-banner').textContent =
+        years.toLocaleString('fa-IR') + ' سال و ' + months.toLocaleString('fa-IR') + ' ماه و ' + remDays.toLocaleString('fa-IR') + ' روزِ پر از عشق و افتخار';
       document.getElementById('cnt-days').textContent = days.toLocaleString('fa-IR');
       document.getElementById('cnt-hours').textContent = hours.toLocaleString('fa-IR');
       document.getElementById('cnt-mins').textContent = mins.toLocaleString('fa-IR');
       document.getElementById('cnt-secs').textContent = secs.toLocaleString('fa-IR');
+
+      const heartbeats = Math.floor(totalSecs * 1.15);
+      document.getElementById('poetic-stats-row').innerHTML =
+        '<span>🌅 <strong>' + days.toLocaleString('fa-IR') + '</strong> طلوع آفتابِ زیباتر با حضور تو</span>' +
+        '<span>💓 حدود <strong>' + Math.floor(heartbeats / 1000000).toLocaleString('fa-IR') + ' میلیون</strong> تپش قلبِ پرمهر</span>' +
+        '<span>🍂 <strong>' + years.toLocaleString('fa-IR') + '</strong> پاییزِ طلایی با شکفتن ۲۶ آذر</span>';
     }
-    setInterval(updateBirthCounter, 1000);
-    updateBirthCounter();
+    setInterval(updateAgeCounter, 1000);
 
-    let candlesBlown = false;
-    function blowCandles() {
-      const flames = document.querySelectorAll('.flame');
-      const wishMsg = document.getElementById('wish-message');
+    function attachAutoResolve(img, photo) {
+      let attempt = 0;
+      img.src = photo.candidates[0];
+      resolvedPhotoSrcs[photo.id] = photo.candidates[0];
 
-      if (!candlesBlown) {
-        flames.forEach(f => f.classList.add('blown-out'));
-        candlesBlown = true;
-        wishMsg.textContent = '✨ آرزوهایت مستجاب مهربان‌ترین مادر دنیا! تولدت مبارک 🎉❤️';
-        launchConfetti();
-      } else {
-        flames.forEach(f => f.classList.remove('blown-out'));
-        candlesBlown = false;
-        wishMsg.textContent = '';
+      img.onload = () => {
+        resolvedPhotoSrcs[photo.id] = img.src;
+        if (img.naturalHeight > img.naturalWidth) {
+          img.style.objectPosition = '50% 20%';
+        } else {
+          img.style.objectPosition = photo.objectPosition || '50% 25%';
+        }
+      };
+
+      img.onerror = () => {
+        attempt++;
+        if (attempt < photo.candidates.length) {
+          img.src = photo.candidates[attempt];
+        } else {
+          document.getElementById('photo-sync-helper').classList.remove('hidden');
+        }
+      };
+    }
+
+    function renderPolaroids() {
+      const grid = document.getElementById('polaroid-grid');
+      GIFT_DATA.photos.forEach((photo) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'polaroid-flip-wrap';
+        wrap.innerHTML =
+          '<div class="polaroid-flip-inner">' +
+            '<div class="polaroid-face">' +
+              '<div class="polaroid-img-frame">' +
+                '<img alt="' + photo.caption + '" />' +
+                '<button class="polaroid-zoom-btn" type="button">🔍 بزرگ‌نمایی</button>' +
+              '</div>' +
+              '<div class="polaroid-caption">' + photo.caption + '</div>' +
+              '<div class="polaroid-subhint">' + photo.dateLabel + ' · برای خواندن داستان بزن</div>' +
+            '</div>' +
+            '<div class="polaroid-face polaroid-back">' +
+              '<div style="font-size:2rem;">' + photo.moodEmoji + '</div>' +
+              '<div>' +
+                '<div style="font-weight:800; color:#8c1d33; margin-bottom:8px;">' + photo.dateLabel + '</div>' +
+                '<p style="font-size:0.9rem; color:#3a222d; line-height:1.85;">' + photo.story + '</p>' +
+              '</div>' +
+              '<div style="font-size:0.78rem; color:#8c5e70;">برای بازگشت به عکس دوباره بزن ↻</div>' +
+            '</div>' +
+          '</div>';
+
+        const img = wrap.querySelector('img');
+        attachAutoResolve(img, photo);
+
+        wrap.addEventListener('click', (e) => {
+          if (e.target.closest('.polaroid-zoom-btn')) return;
+          wrap.classList.toggle('flipped');
+        });
+        wrap.querySelector('.polaroid-zoom-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLightbox(photo);
+        });
+        grid.appendChild(wrap);
+      });
+
+      document.getElementById('manual-photos-input').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const imgs = grid.querySelectorAll('img');
+        GIFT_DATA.photos.forEach((photo, idx) => {
+          const matched = files.find((f) => f.name.includes('memory-' + photo.id)) || files[idx];
+          if (matched && imgs[idx]) {
+            const url = URL.createObjectURL(matched);
+            imgs[idx].src = url;
+            resolvedPhotoSrcs[photo.id] = url;
+          }
+        });
+        document.getElementById('photo-sync-helper').classList.add('hidden');
+      });
+    }
+
+    function openLightbox(photo) {
+      document.getElementById('lightbox-img').src = resolvedPhotoSrcs[photo.id] || photo.candidates[0];
+      document.getElementById('lightbox-caption').textContent = photo.caption;
+      document.getElementById('lightbox-story').textContent = photo.story;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    // Cinema Slideshow
+    let cinemaIdx = 0;
+    let cinemaTimer = null;
+    function showCinemaSlide(idx) {
+      cinemaIdx = (idx + GIFT_DATA.photos.length) % GIFT_DATA.photos.length;
+      const p = GIFT_DATA.photos[cinemaIdx];
+      document.getElementById('cinema-img').src = resolvedPhotoSrcs[p.id] || p.candidates[0];
+      document.getElementById('cinema-date').textContent = p.moodEmoji + ' ' + p.dateLabel;
+      document.getElementById('cinema-caption').textContent = p.caption;
+      document.getElementById('cinema-story').textContent = p.story;
+    }
+    function openCinema() {
+      showCinemaSlide(0);
+      document.getElementById('cinema-modal').classList.remove('hidden');
+      clearInterval(cinemaTimer);
+      cinemaTimer = setInterval(() => showCinemaSlide(cinemaIdx + 1), 5000);
+    }
+    function closeCinema() {
+      clearInterval(cinemaTimer);
+      document.getElementById('cinema-modal').classList.add('hidden');
+    }
+
+    // 6. Gold-Foil Canvas Scratch Cards
+    function renderScratchCards() {
+      const grid = document.getElementById('scratch-grid');
+      GIFT_DATA.coupons.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = 'scratch-card';
+        card.innerHTML =
+          '<div class="scratch-underneath">' +
+            '<span class="icon">' + c.icon + '</span>' +
+            '<div class="title">' + c.title + '</div>' +
+            '<div class="desc">' + c.description + '</div>' +
+          '</div>' +
+          '<canvas class="scratch-canvas" width="260" height="175" data-badge="' + c.badge + '"></canvas>';
+        grid.appendChild(card);
+      });
+    }
+
+    function initScratchCanvases() {
+      document.querySelectorAll('.scratch-canvas').forEach((canvas) => {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#c88d32');
+        grad.addColorStop(0.5, '#f6d58e');
+        grad.addColorStop(1, '#b87a24');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(44, 26, 36, 0.72)';
+        ctx.font = 'bold 15px Vazirmatn, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✨ ' + canvas.dataset.badge + ' ✨', w / 2, h / 2 - 8);
+        ctx.font = '12px Vazirmatn, Tahoma, sans-serif';
+        ctx.fillText('اینجا را بخراشید تا هدیه نمایان شود', w / 2, h / 2 + 18);
+
+        let scratching = false;
+        let cleared = false;
+
+        function scratchAt(e) {
+          if (cleared) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * w;
+          const y = ((e.clientY - rect.top) / rect.height) * h;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+
+          const data = ctx.getImageData(0, 0, w, h).data;
+          let transparent = 0;
+          for (let i = 3; i < data.length; i += 16) {
+            if (data[i] === 0) transparent++;
+          }
+          if (transparent / (data.length / 16) > 0.48) {
+            cleared = true;
+            canvas.classList.add('cleared');
+          }
+        }
+
+        canvas.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e); });
+        canvas.addEventListener('pointermove', (e) => { if (scratching) scratchAt(e); });
+        window.addEventListener('pointerup', () => { scratching = false; });
+      });
+    }
+
+    // 7. Cake Candles + Real Mic Blow Detection + Physics Fireworks
+    let blownCandles = [false, false, false];
+    let micActive = false;
+    let micStream = null;
+
+    function extinguishCandle(idx) {
+      if (blownCandles[idx]) return;
+      blownCandles[idx] = true;
+      const flame = document.querySelector('.flame[data-candle="' + idx + '"]');
+      if (flame) {
+        flame.classList.add('blown-out');
+        const smoke = document.createElement('div');
+        smoke.className = 'smoke-puff';
+        flame.parentElement.appendChild(smoke);
+        setTimeout(() => smoke.remove(), 1200);
+      }
+      if (blownCandles.every(Boolean)) {
+        document.getElementById('wish-message').textContent = '✨ آرزوهایت مستجاب مهربان‌ترین مادر دنیا! تولدت مبارک 🎉❤️';
+        launchPhysicsFireworks();
+        stopMic();
       }
     }
 
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
+    function toggleAllCandles() {
+      if (blownCandles.every(Boolean)) {
+        blownCandles = [false, false, false];
+        document.querySelectorAll('.flame').forEach((f) => {
+          f.classList.remove('blown-out');
+          f.style.transform = '';
+        });
+        document.getElementById('wish-message').textContent = '';
+      } else {
+        [0, 1, 2].forEach((i) => setTimeout(() => extinguishCandle(i), i * 160));
+      }
+    }
+
+    function stopMic() {
+      micActive = false;
+      if (micStream) {
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+      }
+      document.getElementById('mic-meter-wrap').classList.add('hidden');
+    }
+
+    async function enableMicBlow() {
+      const statusEl = document.getElementById('mic-status');
+      if (micActive) { stopMic(); statusEl.textContent = ''; return; }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const mCtx = new Ctx();
+        const src = mCtx.createMediaStreamSource(micStream);
+        const analyser = mCtx.createAnalyser();
+        analyser.fftSize = 512;
+        src.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        micActive = true;
+        document.getElementById('mic-meter-wrap').classList.remove('hidden');
+        statusEl.textContent = 'میکروفون روشن است؛ حالا به سمت گوشی یا لپ‌تاپ فوت کنید!';
+
+        let blowFrames = 0;
+        function monitor() {
+          if (!micActive) { mCtx.close(); return; }
+          analyser.getByteFrequencyData(data);
+          // Wind/blow energy concentrates in lower frequencies (bins 1..18)
+          let lowSum = 0;
+          for (let i = 1; i < 18; i++) lowSum += data[i];
+          const avg = lowSum / 17;
+          const pct = Math.min(100, Math.round((avg / 145) * 100));
+          document.getElementById('mic-meter-fill').style.width = pct + '%';
+
+          document.querySelectorAll('.flame:not(.blown-out)').forEach((f) => {
+            const tilt = Math.min(35, avg * 0.25);
+            f.style.transform = 'translateX(-50%) skewX(' + tilt + 'deg) scaleY(' + Math.max(0.65, 1 - avg / 350) + ')';
+          });
+
+          if (avg > 88) {
+            blowFrames++;
+            if (blowFrames === 5) extinguishCandle(0);
+            if (blowFrames === 11) extinguishCandle(1);
+            if (blowFrames >= 17) extinguishCandle(2);
+          } else {
+            blowFrames = Math.max(0, blowFrames - 1);
+          }
+          requestAnimationFrame(monitor);
+        }
+        monitor();
+      } catch (err) {
+        statusEl.textContent = 'دسترسی میکروفون داده نشد؛ می‌توانید با زدن روی کیک شمع‌ها را فوت کنید!';
+      }
+    }
+
+    function launchPhysicsFireworks() {
+      const canvas = document.getElementById('fireworks-canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      const particles = [];
+      const colors = ['#f5c97b', '#ff6b8b', '#ffd166', '#ffffff', '#ff9ebb'];
 
-      const pieces = [];
-      const colors = ['#f5c97b', '#e87a90', '#ffd166', '#ffffff', '#ff758f'];
-      for (let i = 0; i < 150; i++) {
-        pieces.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height - canvas.height,
-          w: Math.random() * 10 + 5,
-          h: Math.random() * 6 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          vy: Math.random() * 3 + 2.5,
-          vx: (Math.random() - 0.5) * 2.5,
-          rot: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 8
-        });
+      function createBurst(cx, cy, isHeart) {
+        const count = isHeart ? 56 : 48;
+        for (let i = 0; i < count; i++) {
+          let vx, vy;
+          if (isHeart) {
+            const t = (i / count) * Math.PI * 2;
+            vx = 16 * Math.pow(Math.sin(t), 3) * 0.34;
+            vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.34;
+          } else {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = Math.random() * 6 + 2.5;
+            vx = Math.cos(ang) * spd;
+            vy = Math.sin(ang) * spd;
+          }
+          particles.push({
+            x: cx, y: cy, vx, vy,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            size: Math.random() * 2.6 + 1.8
+          });
+        }
       }
 
-      let frames = 0;
+      [0, 380, 760, 1150, 1550].forEach((delay, idx) => {
+        setTimeout(() => {
+          createBurst(
+            canvas.width * (0.2 + Math.random() * 0.6),
+            canvas.height * (0.2 + Math.random() * 0.35),
+            idx % 2 === 1
+          );
+        }, delay);
+      });
+
+      let frame = 0;
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.y += p.vy;
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vy += 0.065;
+          p.vx *= 0.985;
           p.x += p.vx;
-          p.rot += p.vRot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
+          p.y += p.vy;
+          p.alpha -= 0.011;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.alpha;
           ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        frames++;
-        if (frames < 220) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        frame++;
+        if (particles.length > 0 || frame < 140) {
           requestAnimationFrame(draw);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1352,36 +2104,227 @@
       draw();
     }
 
-    function toggleTheme() {
-      const isDay = document.body.classList.toggle('theme-day');
-      document.getElementById('theme-icon').textContent = isDay ? '🌙' : '☀️';
-      document.getElementById('theme-label').textContent = isDay ? 'تم شب' : 'تم روز';
+    // 8. Glowing Firefly Wish Jar & Canvas PNG Postcard Export
+    const WISH_STORAGE_KEY = 'mom_birthday_wishes_26azar';
+    function loadWishes() {
+      try {
+        return JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || '[]');
+      } catch { return []; }
     }
-
-    function openLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption;
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox-modal').classList.add('hidden');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('open-gift-btn').addEventListener('click', startEnvelopeSequence);
-      document.getElementById('music-toggle-btn').addEventListener('click', toggleMusic);
-      document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
-      document.getElementById('skip-type-btn').addEventListener('click', finishTypewriterImmediately);
-      document.getElementById('cake-container').addEventListener('click', blowCandles);
-      document.getElementById('lightbox-modal').addEventListener('click', closeLightbox);
-      document.getElementById('lightbox-close-btn').addEventListener('click', closeLightbox);
-
-      document.querySelectorAll('.polaroid-card').forEach(card => {
-        card.addEventListener('click', () => {
-          openLightbox(card.getAttribute('data-src'), card.getAttribute('data-caption'));
-        });
+    function renderWishes() {
+      const wishes = loadWishes();
+      const jar = document.getElementById('firefly-jar');
+      const list = document.getElementById('saved-wishes-list');
+      jar.innerHTML = '';
+      list.innerHTML = '';
+      const count = Math.max(4, wishes.length + 3);
+      for (let i = 0; i < count; i++) {
+        const orb = document.createElement('div');
+        orb.className = 'firefly-orb';
+        orb.style.left = (15 + ((i * 29) % 70)) + '%';
+        orb.style.top = (18 + ((i * 37) % 66)) + '%';
+        orb.style.animationDelay = (i * 0.55) + 's';
+        jar.appendChild(orb);
+      }
+      wishes.forEach((w) => {
+        const item = document.createElement('div');
+        item.className = 'saved-wish-item';
+        item.textContent = '✨ ' + w;
+        list.appendChild(item);
       });
+    }
+
+    function saveWish(text) {
+      const val = (text || '').trim();
+      if (!val) return;
+      const wishes = loadWishes();
+      wishes.unshift(val);
+      localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes.slice(0, 12)));
+      document.getElementById('wish-input').value = '';
+      renderWishes();
+    }
+
+    function downloadPostcardPng() {
+      const wishes = loadWishes();
+      const wishText = document.getElementById('wish-input').value.trim() || wishes[0] || 'سلامتی، دلِ شاد و لبخندِ همیشگی در کنار خانواده';
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 800;
+      const ctx = canvas.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 1200, 800);
+      bg.addColorStop(0, '#2b1024');
+      bg.addColorStop(0.6, '#130812');
+      bg.addColorStop(1, '#080307');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 800);
+
+      ctx.strokeStyle = '#f5c97b';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, 1128, 728);
+      ctx.strokeStyle = 'rgba(245, 201, 123, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(52, 52, 1096, 696);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5c97b';
+      ctx.font = 'bold 30px Vazirmatn, Tahoma, sans-serif';
+      ctx.fillText('۲۶ آذر · زادروز فرشته زندگی من', 600, 150);
+
+      ctx.fillStyle = '#fff9f2';
+      ctx.font = 'bold 58px Lalezar, Vazirmatn, Tahoma, sans-serif';
+      ctx.fillText('تولدت مبارک مهربان‌ترین مادر دنیا ❤️', 600, 250);
+
+      ctx.fillStyle = 'rgba(255, 249, 242, 0.88)';
+      ctx.font = '28px Vazirmatn, Tahoma, sans-serif';
+      ctx.fillText('آرزوی زیبای ۲۶ آذر:', 600, 380);
+
+      ctx.fillStyle = '#f5c97b';
+      ctx.font = 'bold 34px Vazirmatn, Tahoma, sans-serif';
+      ctx.fillText('« ' + wishText.slice(0, 68) + ' »', 600, 450);
+
+      ctx.fillStyle = '#e87a90';
+      ctx.font = 'bold 32px Vazirmatn, Tahoma, sans-serif';
+      ctx.fillText('با عشق بی‌نهایت، از طرف طاها', 600, 650);
+
+      const link = document.createElement('a');
+      link.download = 'kart-yadegari-tavalod-madar.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // 9. Dedicated Kindness Scanner Page Logic
+    let scanTimer = null;
+    let isScanningNow = false;
+    const SCAN_STEPS = [
+      { t: 0, msg: 'در حال برقراری ارتباط با قلبِ مهربان مادر...' },
+      { t: 22, msg: 'پلیسِ لبخند در حال اسکنِ گرمای نگاه و لبخند...' },
+      { t: 48, msg: 'سنجشِ صبوری، دعاهای خیر و دلِ دریایی...' },
+      { t: 75, msg: 'محاسبه فداکاری‌های بی‌منت از ۲۶ آذر ۱۳۶۷ تا امروز...' },
+      { t: 94, msg: 'خطا! مقیاس اندازه‌گیری در حال شکستن سقف مجاز است...' }
+    ];
+
+    function openScannerPage() {
+      document.getElementById('gift-screen').classList.add('hidden');
+      document.getElementById('scanner-page').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeScannerPage() {
+      document.getElementById('scanner-page').classList.add('hidden');
+      document.getElementById('gift-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function runKindnessScan() {
+      if (isScanningNow) return;
+      isScanningNow = true;
+      const box = document.getElementById('scanner-box');
+      const sweep = document.getElementById('scanner-sweep');
+      const ring = document.getElementById('radar-ring');
+      const core = document.getElementById('radar-core');
+      const iconEl = document.getElementById('radar-icon');
+      const pctEl = document.getElementById('radar-percent');
+      const lblPct = document.getElementById('scanner-label-pct');
+      const fill = document.getElementById('scanner-progress-fill');
+      const statusEl = document.getElementById('scanner-status-text');
+      const alertBox = document.getElementById('overflow-alert-box');
+      const scanBtn = document.getElementById('start-scan-btn');
+      const backBtn = document.getElementById('back-after-scan-btn');
+
+      box.classList.remove('overflow');
+      core.classList.remove('overflow');
+      alertBox.classList.add('hidden');
+      backBtn.classList.add('hidden');
+      sweep.classList.remove('hidden');
+      ring.classList.add('pulsing');
+      iconEl.textContent = '❤️';
+      scanBtn.disabled = true;
+      scanBtn.innerHTML = '<span>⏳</span><span>در حال اسکن مهربانی...</span>';
+
+      let pct = 0;
+      clearInterval(scanTimer);
+      scanTimer = setInterval(() => {
+        const inc = pct < 70 ? Math.floor(Math.random() * 4) + 2 : Math.floor(Math.random() * 3) + 1;
+        pct = Math.min(100, pct + inc);
+        pctEl.textContent = pct.toLocaleString('fa-IR') + '٪';
+        lblPct.textContent = pct.toLocaleString('fa-IR') + '٪';
+        fill.style.width = pct + '%';
+
+        const stepMsg = SCAN_STEPS.reduce((acc, s) => (pct >= s.t ? s.msg : acc), SCAN_STEPS[0].msg);
+        statusEl.textContent = stepMsg;
+
+        if (pct >= 100) {
+          clearInterval(scanTimer);
+          setTimeout(() => {
+            isScanningNow = false;
+            sweep.classList.add('hidden');
+            box.classList.add('overflow');
+            core.classList.add('overflow');
+            iconEl.textContent = '✨';
+            pctEl.textContent = '∞٪';
+            lblPct.textContent = 'سرریز: فراتر از ۱۰۰٪!';
+            statusEl.textContent = '';
+            alertBox.classList.remove('hidden');
+            scanBtn.disabled = false;
+            scanBtn.innerHTML = '<span>🔄</span><span>اسکن مجدد</span>';
+            backBtn.classList.remove('hidden');
+            launchPhysicsFireworks();
+          }, 480);
+        }
+      }, 65);
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', () => {
+      updateAgeCounter();
+      renderPolaroids();
+      renderScratchCards();
+      renderWishes();
+
+      const quickBox = document.getElementById('quick-wish-list');
+      GIFT_DATA.quickWishes.forEach((qw) => {
+        const b = document.createElement('button');
+        b.className = 'quick-wish-btn';
+        b.type = 'button';
+        b.textContent = qw;
+        b.addEventListener('click', () => saveWish(qw));
+        quickBox.appendChild(b);
+      });
+
+      document.getElementById('open-gift-btn').addEventListener('click', openGift);
+      document.getElementById('open-scanner-page-btn').addEventListener('click', openScannerPage);
+      document.getElementById('back-from-scanner-btn').addEventListener('click', closeScannerPage);
+      document.getElementById('back-after-scan-btn').addEventListener('click', closeScannerPage);
+      document.getElementById('start-scan-btn').addEventListener('click', runKindnessScan);
+      document.getElementById('music-toggle-btn').addEventListener('click', () => (isPlaying ? stopMusic() : startMusic()));
+      document.getElementById('track-select').addEventListener('change', (e) => {
+        currentTrack = e.target.value;
+        stepIdx = 0;
+        if (isPlaying) { clearTimeout(melodyTimer); scheduleMusic(); }
+      });
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const isDay = document.documentElement.classList.toggle('theme-day');
+        document.getElementById('theme-icon').textContent = isDay ? '🌙' : '☀️';
+        document.getElementById('theme-label').textContent = isDay ? 'تم شب' : 'تم روز';
+      });
+      document.getElementById('skip-type-btn').addEventListener('click', finishTypewriter);
+      document.getElementById('open-cinema-btn').addEventListener('click', openCinema);
+      document.getElementById('cinema-prev-btn').addEventListener('click', () => showCinemaSlide(cinemaIdx - 1));
+      document.getElementById('cinema-next-btn').addEventListener('click', () => showCinemaSlide(cinemaIdx + 1));
+      document.getElementById('cinema-close-btn').addEventListener('click', closeCinema);
+      document.getElementById('lightbox-close-btn').addEventListener('click', () => document.getElementById('lightbox-modal').classList.add('hidden'));
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') document.getElementById('lightbox-modal').classList.add('hidden');
+      });
+      document.getElementById('reveal-all-coupons-btn').addEventListener('click', () => {
+        document.querySelectorAll('.scratch-canvas').forEach((c) => c.classList.add('cleared'));
+      });
+      document.getElementById('cake-container').addEventListener('click', toggleAllCandles);
+      document.getElementById('cake-blow-btn').addEventListener('click', toggleAllCandles);
+      document.getElementById('mic-blow-btn').addEventListener('click', enableMicBlow);
+      document.getElementById('save-wish-btn').addEventListener('click', () => saveWish(document.getElementById('wish-input').value));
+      document.getElementById('download-postcard-btn').addEventListener('click', downloadPostcardPng);
     });
   </script>
 </body>
